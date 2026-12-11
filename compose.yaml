@@ -1,0 +1,25 @@
+services:
+  school:
+    build: .
+    restart: unless-stopped
+    mem_limit: 384m
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8795"
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:8795:8795"
+    networks:
+      - proxy
+    volumes:
+      - school-data:/data
+
+volumes:
+  school-data:
+
+networks:
+  proxy:
+    name: pdma-crm_default
+    external: true
